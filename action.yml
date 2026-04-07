@@ -1,5 +1,5 @@
 name: "SWEny E2E — Agentic Browser Tests"
-description: "Run an agentic end-to-end test workflow against a deployed app. Installs agent-browser, runs your SWEny workflow, and uploads screenshots as a build artifact."
+description: "Run agentic browser tests against a deployed app. AI drives the browser, no test scripts."
 author: "SWEny"
 
 branding:
