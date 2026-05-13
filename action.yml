@@ -57,6 +57,11 @@ inputs:
     required: false
     default: "14"
 
+  verbose:
+    description: "When 'true', print each tool call's input and output inline. Truncated for readability; locally, the CLI's --stream flag yields full untruncated NDJSON. Helpful for debugging a workflow that halts or routes unexpectedly. Requires @sweny-ai/core >= 0.1.94."
+    required: false
+    default: "false"
+
 runs:
   using: "composite"
   steps:
@@ -95,7 +100,20 @@ runs:
         ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
         BASE_URL: ${{ inputs.base-url }}
         WORKFLOW_PATH: ${{ inputs.workflow }}
-      run: sweny workflow run "$WORKFLOW_PATH"
+        VERBOSE: ${{ inputs.verbose }}
+      run: |
+        # Normalize boolean-ish inputs (true / TRUE / 1 / yes).
+        normalize() {
+          local v
+          v=$(echo "${1:-false}" | tr '[:upper:]' '[:lower:]')
+          case "$v" in true|1|yes) echo "true" ;; *) echo "false" ;; esac
+        }
+        VERBOSE_NORM=$(normalize "$VERBOSE")
+
+        FLAGS=()
+        [ "$VERBOSE_NORM" = "true" ] && FLAGS+=("--verbose")
+
+        sweny workflow run "$WORKFLOW_PATH" "${FLAGS[@]}"
 
     - name: Upload screenshots
       if: always()
