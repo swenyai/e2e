@@ -45,7 +45,7 @@ jobs:
           AUTH0_M2M_CLIENT_SECRET: ${{ secrets.AUTH0_M2M_CLIENT_SECRET }}
 ```
 
-Generate a starter workflow with `sweny e2e init` (in a checkout of your repo with the SWEny CLI installed) and commit it under `.sweny/e2e/`.
+Generate a starter workflow with `sweny new e2e` (in a checkout of your repo with the SWEny CLI installed) and commit it under `.sweny/e2e/`.
 
 ## Inputs
 
